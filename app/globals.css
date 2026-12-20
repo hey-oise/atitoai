@@ -1,1 +1,25 @@
 @import "tailwindcss";
+
+html {
+  min-height: 100%;
+  background: #0d1b3e;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  overscroll-behavior: none;
+  color: #e6edf3;
+  font-family: system-ui, sans-serif;
+  background:
+    radial-gradient(circle at top, rgba(0, 140, 255, 0.25), transparent 40%),
+    linear-gradient(180deg, #050816 0%, #0a1128 50%, #0d1b3e 100%);
+  background-size: 100% 250%;
+  animation: gradientMove 20s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% { background-position: 50% 0%; }
+  50% { background-position: 50% 90%; }
+  100% { background-position: 50% 0%; }
+}
