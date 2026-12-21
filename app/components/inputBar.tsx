@@ -65,18 +65,25 @@ export default function Input() {
       }
     <div className="flex flex-row gap-2 items-center text-slate-300 justify-between">
       
-      <button type="button" onClick={() => fileRef?.current?.click()}><input type="file" ref={fileRef} accept="image/*" multiple className="hidden" onChange={(e) => {
+      <button disabled={img?.length > 2} type="button" onClick={() => fileRef?.current?.click()} className={`${img?.length > 2 && `text-slate-700`}`}>
+        <input type="file" ref={fileRef} accept="image/*" multiple className={`hidden`} onChange={(e) => {
       const files = Array.from(e.target.files ?? []);
       if (files.length > 3) {
         alert("maximum image is 3");
         e.target.value = "";
         return;
       } else {
-        setImg(files);
+        setImg(files.map((file : File) => {
+          async function toUrl() {
+            const buffer = await file.arrayBuffer();
+            const base64 = Buffer.from(buffer).toString("base64");
+          return `data:${file.type};base64,${base64}`;
+          }
+        }));
         setDisplayImg(files.map((file) => URL.createObjectURL(file)));
       }
     }}/><ImagePlus size={20}/></button>
-    <input type="text" placeholder="Ask AI to analyze a trade..." className=" border-none outline-0"/>
+    <input type="text" placeholder="Ask AI to analyze a trade..." className=" border-none outline-0 w-full"/>
     <button className="hover:bg-slate-800 rounded-2xl p-1"><Send size={20}/></button>
     </div>
     </div>
