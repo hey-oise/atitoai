@@ -52,7 +52,7 @@ export default function Input() {
       if (!res.ok) throw new Error(`Request failed (${res.status})`);
       const aiReply = await res.json();
 
-      alert(`${aiReply.recommendation} ${aiReply.content}`);
+     // alert(`${aiReply.recommendation} ${aiReply.content}`);
 
       sessionStorage.setItem(
         "chat",
