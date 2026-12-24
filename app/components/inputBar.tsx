@@ -61,7 +61,7 @@ export default function Input() {
           { role: "user", text: prompt, imageCount: img.length },
           {
             role: "assistant",
-            text: aiReply.content,
+            text: aiReply.response,
             recommendation: aiReply.recommendation,
           },
         ])
